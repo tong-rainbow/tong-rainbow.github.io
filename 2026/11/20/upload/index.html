@@ -1,0 +1,1043 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  data-theme-mode="auto">
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_ex15nbittbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'https://tong-rainbow.github.io';window.REIMU_CONFIG.relative = '/';window.REIMU_CONFIG.dark_mode = {"button":true,"mode":"auto"};</script>
+  <title>
+    upload | Rainbow&#39;s Blog
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_ex15nbittbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+    <meta name="description" content="文件上传漏洞简介：在网站的运营过程中，不可避免地要对网站的某些页面或者内容进行更新，这时便需要使用到网站的文件上传的功能。如果不对被上传的文件进行限制或者限制被绕过，该功能便有可能会被利用于上传可执行文件、脚本到服务器上，进而进一步导致服务器沦陷。 upload-labs   这个是前端校验（前端校验相当于没有） document.getElementsByName()[0].value:docu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="upload">
+<meta property="og:url" content="https://tong-rainbow.github.io/2026/11/20/upload/index.html">
+<meta property="og:site_name" content="Rainbow&#39;s Blog">
+<meta property="og:description" content="文件上传漏洞简介：在网站的运营过程中，不可避免地要对网站的某些页面或者内容进行更新，这时便需要使用到网站的文件上传的功能。如果不对被上传的文件进行限制或者限制被绕过，该功能便有可能会被利用于上传可执行文件、脚本到服务器上，进而进一步导致服务器沦陷。 upload-labs   这个是前端校验（前端校验相当于没有） document.getElementsByName()[0].value:docu">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/1.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/2.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/3.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/4.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/5.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/6.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/7.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/8.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/9.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/10.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/11.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/12.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/13.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/14.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/15.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/16.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/17.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/18.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/19.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/20.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/21.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/22.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/23.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/24.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/25.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/26.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/27.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/28.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/29.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/30.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/31.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/32.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/33.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/34.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/35.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/36.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/37.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/38.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/39.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/40.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/41.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/42.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/43.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/44.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/45.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/46.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/47.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/48.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/49.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/50.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/51.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/52.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/53.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/54.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/55.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/56.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/57.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/58.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/59.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/60.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/61.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/62.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/63.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/64.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/65.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/66.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/67.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/68.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/69.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/70.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/71.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/72.png">
+<meta property="og:image" content="https://tong-rainbow.github.io/images/upload/73.png">
+<meta property="article:published_time" content="2026-11-19T16:23:16.000Z">
+<meta property="article:modified_time" content="2026-11-23T17:13:51.004Z">
+<meta property="article:author" content="tong-rainbow">
+<meta property="article:tag" content="upload">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://tong-rainbow.github.io/images/upload/1.png">
+    <link rel="alternate" href="/atom.xml" title="Rainbow's Blog" type="application/atom+xml">
+    <link rel="shortcut icon" href="/favicon.png">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+      
+<link rel="stylesheet" href="https://npm.webcache.cn/@waline/client@2.15.8/dist/waline.css" integrity="sha384-vltfZtesCdl6NYVcFVcjEaIi5RpNvZe9t7fXvq8twVtcoy+Ub9QgnxUYJmwOhYCK" crossorigin="anonymous">
+
+    
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+    
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.3/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+  <body>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/archives">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/friend">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/message">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">留言板</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+        <picture>
+        </picture>
+          <img  fetchpriority="high" src="/images/banner.webp" alt="upload">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">upload</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container sticky">
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+          <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">1.</span> <span class="toc-text">文件上传</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#upload-labs"><span class="toc-number">1.1.</span> <span class="toc-text">upload-labs</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E9%80%90%E8%A1%8C%E8%A7%A3%E6%9E%90"><span class="toc-number">1.1.1.</span> <span class="toc-text">代码逐行解析</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E9%80%90%E8%A1%8C%E8%A7%A3%E6%9E%90-1"><span class="toc-number">1.1.2.</span> <span class="toc-text">代码逐行解析</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E6%8B%BC%E6%8E%A5%E5%90%8E%E7%BC%80%EF%BC%88%E5%85%B3%E9%94%AE%EF%BC%81%EF%BC%89"><span class="toc-number">1.1.2.1.</span> <span class="toc-text">2. 拼接后缀（关键！）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%89%A7%E8%A1%8C%E9%87%8D%E5%91%BD%E5%90%8D"><span class="toc-number">1.1.2.2.</span> <span class="toc-text">3. 执行重命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%8B%E6%B3%95%E4%B8%80%EF%BC%9A%E5%88%A9%E7%94%A8-Windows-%E7%89%B9%E6%80%A7%EF%BC%88-file-1-%E7%A9%BA%E5%80%BC%E7%BB%95%E8%BF%87%EF%BC%89"><span class="toc-number">1.1.2.3.</span> <span class="toc-text">手法一：利用 Windows 特性（$file[1] 空值绕过）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%8B%E6%B3%95%E4%BA%8C%EF%BC%9A%E5%88%A9%E7%94%A8%E5%A4%9A%E9%87%8D%E5%90%8E%E7%BC%80%EF%BC%88%E9%85%8D%E5%90%88-Apache-%E8%A7%A3%E6%9E%90%E6%BC%8F%E6%B4%9E%EF%BC%89"><span class="toc-number">1.1.2.4.</span> <span class="toc-text">手法二：利用多重后缀（配合 Apache 解析漏洞）</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E"><span class="toc-number">1.2.</span> <span class="toc-text">文件包含漏洞</span></a></li></ol></li></ol>
+</div>
+</div>
+          <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="tong-rainbow" class="lazyload">
+  <div class="sidebar-author-name">tong-rainbow</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">8</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">1</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">3</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/message" aria-label="留言板"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">留言板</div>
+      </div>
+</div>
+</div>
+          <div class="sidebar-btn-wrapper" style="position:static">
+            <div class="sidebar-toc-btn current"></div>
+            <div class="sidebar-common-btn"></div>
+          </div>
+    </div>
+  </div>
+  <div class="sidebar-widget">
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><article id="post-upload" class="h-entry article" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <span class="article-date-link icon-calendar" data-aos="zoom-in">
+    <time datetime="2026-11-19T16:23:16.000Z" itemprop="datePublished">2026-11-20</time>
+    <time style="display: none;" id="post-update-time">2026-11-24</time>
+  </span>
+</div>
+
+    </div>
+    
+    <div class="hr-line"></div>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+        <h1 id="文件上传"><a href="#文件上传" class="headerlink" title="文件上传"></a>文件上传</h1><p>漏洞简介：在网站的运营过程中，不可避免地要对网站的某些页面或者内容进行更新，这时便需要使用到网站的文件上传的功能。如果不对被上传的文件进行限制或者限制被绕过，该功能便有可能会被利用于上传可执行文件、脚本到服务器上，进而进一步导致服务器沦陷。</p>
+<h2 id="upload-labs"><a href="#upload-labs" class="headerlink" title="upload-labs"></a>upload-labs</h2><ol>
+<li></li>
+</ol>
+<p>这个是前端校验（前端校验相当于没有）</p>
+<p>document.getElementsByName()[0].value:<br>document.getElementsByName()返回的是一个类数组，即使页面上只有一个符合条件的元素，也必须用 [0]去取，.value是JavaScript中DOM（文档对象模型）操作的一个核心属性，意思是“获取或设置该表单元素的值”</p>
+<p>indexOf()：查值与逻辑判断，如果没找到返回-1，如果找到了会返回这个要查询的字符串在第几个位置</p>
+<p>file.substring(file.lastIndexOf(“.”))：</p>
+<p>file.lastIndexOf(“.”)找到路径中最后一个点号.的索引位置，file.substring(……)从那个点号开始截取到末尾</p>
+<p>解法：</p>
+<p>一.l浏览器禁用JS，按F12打开开发者工具，按F1进入设置，找到Debugger，勾选Disable JavaScript</p>
+<p>二.将准备木马命名为shell.jpg，使用bp抓包后，将请求体中的filename&#x3D;”shell.jpg”改为filename&#x3D;”shell.php” ,然后放行</p>
+<p><img src="/images/upload/1.png" alt="image-20261122110200733"></p>
+<p>2.$_FILES超全局变量，只要通过HTTP POST方法上传文件，PHP就会自动把关于这个文件的所有信息，打包成一个数组，存放在$_FILES里面，name,type,tmp_name,error,size 五个核心属性</p>
+<p>$_FILES[‘’][‘’]</p>
+<p>name(原始文件名)，完全来自你电脑上的文件名</p>
+<p>type(MIME类型，Content-Type)，浏览器（客户端）告诉服务器的，服务器默认完全信任</p>
+<p>tmp_name(临时文件名)，真正的文件本体</p>
+<p>本题解法：bp抓包改Content-Type</p>
+<p><img src="/images/upload/2.png" alt="image-20261122110731815"></p>
+<p>3.黑名单过滤（核心漏洞黑名单不完整）</p>
+<p>trim()：去除字符串首尾的空白</p>
+<p>strrchr(大字符串，要找的字符)：查找字符串中某个字符最后一次出现的位置（从右往左），并返回从该位置到字符串末尾的所有内容</p>
+<p>strtolower()：字符串全部转小写</p>
+<p>str_ireplace()：在整个字符串中，查找某个特定的字符（或字符串），并将其替换为另一个字符，而且它不区分大小写。</p>
+<p>in_array()：检查某个值是否存在于一个数组中，如果存在返回true；如果不存在返回false</p>
+<p>解法：上传等价木马绕过</p>
+<p><img src="/images/upload/3.png" alt="image-20261122121850290"></p>
+<p><img src="/images/upload/4.png" alt="image-20261122110809806"></p>
+<p>4.黑名单过滤（不可信）</p>
+<p>漏洞：在Windows操作系统下，如果文件名以点或空格结尾，系统在保存时会自动忽略这些特殊字符，观察源码$img_path拼接的是$file_name,即仅仅过滤文件名末尾的点和首尾的空白，保留下来的就是shell.php.空格</p>
+<p>解法1：文件名命名为shell.jpg,上传时用bp抓包，将filename&#x3D;”shell.jpg”改为filename&#x3D;”shell.php. .”(在php后面加上点空格点)</p>
+<p>注意：shell.php.. 无法成功上传，deldot会从右往左删除遍历.（点）,直到最后一个字符不是.（点）为止</p>
+<p>另一种绕过方法： .htaccess绕过</p>
+<p>.hhtaccess是Apache服务器的一个分布式配置文件。它的权力非常大，甚至可以覆盖Apache的主配置文件，下图所示代码的意思是：“报告服务器，以后碰到后缀是.jpg的文件，请将它当作.php脚本来运行”（图片木马）</p>
+<p>None是不允许覆盖</p>
+<p><img src="/images/upload/5.png" alt="image-20261122230057822"></p>
+<p><img src="/images/upload/6.png" alt="image-20261122225930473"></p>
+<p><img src="/images/upload/7.png" alt="image-20261122172432881"></p>
+<p><img src="/images/upload/8.png" alt="image-20261122145056189"></p>
+<p>简单图片木马的制作：用终端（powershell）进行拼接</p>
+<p><img src="/images/upload/9.png" alt="image-20261122211807881"></p>
+<p><img src="/images/upload/10.png" alt="image-20261122211534425"></p>
+<p><img src="/images/upload/11.png" alt="image-20261122210904373"></p>
+<p>注意：以下是错误范例</p>
+<p><img src="/images/upload/12.png" alt="image-20261122174027714"></p>
+<p><img src="/images/upload/13.png" alt="image-20261122172848056"></p>
+<p>题目源码：</p>
+<p><img src="/images/upload/14.png" alt="image-20261122112054702"></p>
+<p>5.后缀用大小写混合绕过即可</p>
+<p><img src="/images/upload/15.png" alt="image-20261122212542361"></p>
+<p>6.没有内置函数trim()，删去前后空白，绕过：.php 在末尾加上一个空格</p>
+<p><img src="/images/upload/16.png" alt="image-20261122214229320"></p>
+<p>7.相当于告诉PHP：在这个目录下运行任何PHP文件前，都要先悄悄把clean_shell.php包含进来执行</p>
+<p><img src="/images/upload/17.png" alt="image-20261122225613225"></p>
+<p><img src="/images/upload/18.png" alt="image-20261122225543771"></p>
+<p>8.这题用数据流绕过shell.php::$DATA</p>
+<p><img src="/images/upload/19.png" alt="image-20261122232012089"></p>
+<p><img src="/images/upload/20.png" alt="image-20261122231956499"></p>
+<p><img src="/images/upload/21.png" alt="image-20261122231941425"></p>
+<p><img src="/images/upload/22.png" alt="image-20261122231713097"></p>
+<p>9.可以用双扩展名&#x2F;多扩展名绕过</p>
+<p>shell.php.jpg（注意：只有在一些特定环境下，才能生效，绕过!&#x3D;可以执行）</p>
+<p><img src="/images/upload/23.png" alt="image-20261123000323079"></p>
+<p>10.双写绕过</p>
+<p><img src="/images/upload/24.png" alt="image-20261123000656950"></p>
+<p>11.白名单校验（严格）</p>
+<p>本题的漏洞在于move_uploaded_file()的参数$img_path,$_GET[‘save_path’] ,从请求头（即URL）中获取数据，本题有两种解法</p>
+<p>一 . 若PHP版本较低,可以用00截断(%00)</p>
+<p><img src="/images/upload/25.png" alt="image-20261123161446749"></p>
+<p>二.路径穿越加配置文件覆盖</p>
+<p><img src="/images/upload/26.png" alt="image-20261123161557862"></p>
+<p><img src="/images/upload/27.png" alt="image-20261123140943628"></p>
+<p>知识点:<br><img src="/images/upload/28.png" alt="image-20261123161349842"></p>
+<p>12.POST型的00截断</p>
+<p><img src="/images/upload/29.png" alt="image-20261123162400602"></p>
+<p><img src="/images/upload/30.png" alt="image-20261123162414860"></p>
+<p>13.图片木马(一般与文件包含漏洞一起使用,或配置文件覆盖)</p>
+<p><img src="/images/upload/31.png" alt="image-20261123164122641"></p>
+<p><img src="/images/upload/32.png" alt="image-20261123164105889"></p>
+<p><img src="/images/upload/33.png" alt="image-20261123163713206"></p>
+<p><img src="/images/upload/34.png" alt="image-20261123163744686"></p>
+<p><img src="/images/upload/35.png" alt="image-20261123163753492"></p>
+<p>14.这关的检查比较严格,自己构造的简答的伪图片木马无法通过,得用二进制拼接的方法构造真正的图片木马</p>
+<p>知识点:</p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_ invoke__">getimagesize</span>()</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/upload/36.png" alt="image-20261123180434613"></p>
+<p><img src="/images/upload/37.png" alt="image-20261123180451276"></p>
+<p><img src="/images/upload/38.png" alt="image-20261123175917769"></p>
+<p>15.不严格</p>
+<p>exif_imagetype()</p>
+<p><img src="/images/upload/39.png" alt="image-20261123180925266"></p>
+<p><img src="/images/upload/40.png" alt="image-20261123181001521"></p>
+<p><img src="/images/upload/41.png" alt="image-20261123180857025"></p>
+<p>16.二次渲染</p>
+<p><img src="/images/upload/42.png" alt="image-20261123182413061"></p>
+<p><img src="/images/upload/43.png" alt="image-20261123182445428"></p>
+<p><img src="/images/upload/44.png" alt="image-20261123182503788"></p>
+<p>方法：</p>
+<p><img src="/images/upload/45.png" alt="image-20261123221720358"></p>
+<p><img src="/images/upload/46.png" alt="image-20261123182549267"></p>
+<p>知识点：imagecreatefromgif()，imagecreatefrompng()，等等目的与作用都是类似的，只是不同格式的图片内容不一样<br><img src="/images/upload/47.png" alt="image-20261123184414291"></p>
+<p>basename():作用是<strong>返回路径中的文件名部分</strong>。但它经常被开发者误用为“安全过滤”手段，从而引发各种绕过漏洞。</p>
+<p><img src="/images/upload/48.png" alt="image-20261123222517118"></p>
+<p>17.条件竞争</p>
+<p>这段代码存在一个极其致命的逻辑漏洞：<strong>先保存文件，后检查后缀，检查不通过再删除。</strong></p>
+<p>解法：同时做两件事：<strong>疯狂上传</strong> <code>shell.php</code>，同时<strong>疯狂访问</strong> <code>shell.php</code>。</p>
+<p>法一：用bp多线程访问</p>
+<p><img src="/images/upload/49.png" alt="image-20261123225610311"></p>
+<p><img src="/images/upload/50.png" alt="image-20261123225557301"></p>
+<p><img src="/images/upload/51.png" alt="image-20261123225541274"></p>
+<p><img src="/images/upload/52.png" alt="image-20261123225525055"></p>
+<p>法二：用python脚本</p>
+<p><img src="/images/upload/53.png" alt="image-20261123230054364"></p>
+<p><img src="/images/upload/54.png" alt="image-20261123230111852"></p>
+<p><img src="/images/upload/55.png" alt="image-20261123230127891"></p>
+<p>源码：</p>
+<p><img src="/images/upload/56.png" alt="image-20261123223039857"></p>
+<p>知识点：</p>
+<p>fputs():</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$fp = fopen(&#x27;test.txt&#x27;, &#x27;w&#x27;); // 打开文件</span><br><span class="line">fputs($fp, &#x27;Hello World&#x27;);    // 写入数据 (等同于 fwrite)</span><br><span class="line">fclose($fp);                  // 关闭文件</span><br></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li>第二个参数如果是字符串，直接写入。</li>
+<li>如果要在特定位置写入，通常需要配合 <code>fseek($fp, 偏移量)</code> 使用。</li>
+</ul>
+<p><img src="/images/upload/57.png" alt="image-20261123230239586"></p>
+<p><img src="/images/upload/58.png" alt="image-20261123230301918"></p>
+<p><img src="/images/upload/59.png" alt="image-20261123230320907"></p>
+<p><img src="/images/upload/60.png" alt="image-20261123230438486"></p>
+<p><img src="/images/upload/61.png" alt="image-20261123230455134"></p>
+<p>文件句柄：</p>
+<p>在操作系统（如 Windows, Linux）中，<strong>文件句柄（File Handle）是一个非负的整数</strong>。它是操作系统为了方便管理文件和设备，而分配给正在运行的程序的<strong>一个唯一标识符</strong>。</p>
+<ol>
+<li><strong><code>open()</code> 的本质</strong>：当你在 Python 中写 <code>f = open(&#39;shell.php&#39;, &#39;rb&#39;)</code> 时，实际上是向操作系统发出了一个请求：“帮我打开这个文件”。</li>
+<li><strong>分配句柄</strong>：操作系统在后台查找文件，然后<strong>分配一个整数编号</strong>（比如 <code>3</code> 或 <code>4</code>）给 Python，代表这个打开的文件。</li>
+<li><strong>读写</strong>：之后 Python 所有的读取操作，底层都是告诉操作系统：“请从 <code>3</code> 号句柄代表的文件里，读取 1024 个字节”。</li>
+<li>操作系统对单个程序能同时打开的文件数量是有严格限制的（Linux 默认通常是 <code>1024</code>，Windows 也差不多）。一旦超过这个限制，程序会立刻崩溃，抛出错误：**<code>OSError: [Errno 24] Too many open files</code>（打开的文件太多）**。</li>
+</ol>
+<p>18.依旧黑名单校验，比较有意思的一点是保存名称是由上传者来定的</p>
+<p>解法：</p>
+<p>多重后缀绕过（某些环境下可执行）shell.php.jpg</p>
+<p>利用Windows的特性（&#x2F;.）绕过</p>
+<p>大小写混合绕过（黑名单检验不可信）</p>
+<p><img src="/images/upload/62.png" alt="image-20261124001529416"></p>
+<p><img src="/images/upload/63.png" alt="image-20261124001220085"></p>
+<p><img src="/images/upload/64.png" alt="image-20261124000141203"></p>
+<figure class="highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title function_ invoke__">pathinfo</span>()</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pathinfo(string $path, int $flags = PATHINFO_ALL): array|string</span><br></pre></td></tr></table></figure>
+
+
+
+<p>如果只传第一个参数，它会返回一个包含四个元素的数组：</p>
+<ul>
+<li><code>dirname</code>：目录名</li>
+<li><code>basename</code>：完整的文件名</li>
+<li><code>extension</code>：文件扩展名（后缀），最后一个点的后面</li>
+<li><code>filename</code>：不包含扩展名的纯文件名</li>
+</ul>
+<p>作用：<strong>获取文件路径的详细信息</strong>（目录名、文件名、扩展名等）。</p>
+<p>19.Pass-19考察代码审计，条件竞争</p>
+<p>源码：用到了require_once（文件包含）观察源码的执行顺序</p>
+<p><img src="/images/upload/65.png" alt="image-20261124005132938"></p>
+<p><img src="/images/upload/66.png" alt="image-20261124005229827"></p>
+<p>解法：</p>
+<p><img src="/images/upload/67.png" alt="image-20261124005101585"></p>
+<p>知识点：</p>
+<p><img src="/images/upload/68.png" alt="image-20261124004200760"></p>
+<h3 id="代码逐行解析"><a href="#代码逐行解析" class="headerlink" title="代码逐行解析"></a>代码逐行解析</h3><ol>
+<li><strong><code>function setDir( $dir )</code></strong><br>接收一个参数 <code>$dir</code>，也就是你打算把文件保存到哪个目录（在上一张图里，传进来的是 <code>UPLOAD_PATH</code>，通常就是 <code>../upload/</code>）。</li>
+<li><strong><code>if( !is_writable( $dir ) )</code></strong><ul>
+<li><code>is_writable()</code> 是 PHP 的内置函数，用于检查文件或目录是否可写。</li>
+<li>前面的 <code>!</code> 是取反。所以这句的意思是：<strong>如果这个目录不可写</strong>。</li>
+</ul>
+</li>
+<li><strong><code>return &quot;DIRECTORY_FAILURE&quot;;</code></strong><br>如果不可写，直接返回错误代码 <code>&quot;DIRECTORY_FAILURE&quot;</code>（对应 <code>index.php</code> 里的 <code>case -2: 上传失败，上传目录不可写。</code>）。流程到此中断，后面的检查（后缀、大小等）都不会执行了。</li>
+<li><strong><code>else &#123; $this-&gt;cls_upload_dir = $dir; return 1; &#125;</code></strong><br>如果目录<strong>是可写的</strong>：<ul>
+<li>将传入的路径保存到对象的属性 <code>cls_upload_dir</code> 中。以后代码在执行 <code>move_uploaded_file()</code> 时，就会把文件移动到这个目录下。</li>
+<li>返回 <code>1</code>，代表成功，允许代码继续往下走，去执行 <code>checkExtension()</code>（检查后缀）等后续逻辑。</li>
+</ul>
+</li>
+</ol>
+<p><img src="/images/upload/69.png" alt="image-20261124004234745"></p>
+<h3 id="代码逐行解析-1"><a href="#代码逐行解析-1" class="headerlink" title="代码逐行解析"></a>代码逐行解析</h3><ol>
+<li><strong><code>function checkFileExists()&#123;</code></strong><br>定义一个检查文件是否存在的方法。</li>
+<li><strong><code>if( file_exists( $this-&gt;cls_upload_dir . $this-&gt;cls_filename ) )&#123;</code></strong><ul>
+<li><code>$this-&gt;cls_upload_dir</code>：当前设置的上传目录路径（比如 <code>../upload/</code>）。</li>
+<li><code>$this-&gt;cls_filename</code>：即将保存的文件名。</li>
+<li><code>file_exists()</code>：PHP 内置函数，检查拼接后的完整路径（比如 <code>../upload/shell.php</code>）是否真实存在于硬盘上。</li>
+<li>如果文件已经存在，条件成立。</li>
+</ul>
+</li>
+<li><strong><code>return &quot;FILE_EXISTS_FAILURE&quot;;</code></strong><br>返回错误代码，主程序会中断上传流程。</li>
+<li><strong><code>&#125; else &#123; return 1; &#125;</code></strong><br>如果文件不存在（或者检查成功），返回 <code>1</code>，允许代码继续往下执行真正的移动文件（<code>move_uploaded_file</code>）操作。</li>
+</ol>
+<p><img src="/images/upload/70.png" alt="image-20261124004249192"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">if( $this-&gt;cls_file_rename_to == &#x27;&#x27; )&#123;</span><br><span class="line">    $allchar = &quot;abcdefghijklmnopqrstuvwxyz&quot; ;</span><br><span class="line">    $this-&gt;cls_file_rename_to = &quot;&quot; ;</span><br><span class="line">    mt_srand ((double) microtime() * 1000000 );</span><br><span class="line">    for ( $i = 0; $i&lt;8 ; $i++ )&#123;</span><br><span class="line">        $this-&gt;cls_file_rename_to .= substr( $allchar, mt_rand (0,25), 1 ) ;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li>如果调用这个函数时，没有指定新的文件名（<code>cls_file_rename_to</code> 为空），它就生成一个新的。</li>
+<li><strong>随机机制</strong>：利用 <code>microtime()</code>（微秒级时间）作为随机数种子 <code>mt_srand</code>，从 26 个小写英文字母中随机抽取 8 个字符（例如：<code>abcdefgh</code>）。</li>
+<li><strong>潜在弱点</strong>：<code>mt_rand</code> 不是密码学安全的随机数生成器。但在实际利用中，因为使用了微秒级时间戳作为种子，且攻击者只能靠猜，所以直接去预测这个随机串是不现实的。<strong>我们不用管它。</strong></li>
+</ul>
+<h4 id="2-拼接后缀（关键！）"><a href="#2-拼接后缀（关键！）" class="headerlink" title="2. 拼接后缀（关键！）"></a>2. 拼接后缀（关键！）</h4><p>php</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">// Remove the extension and put it back on the new file name</span><br><span class="line">$extension = strrchr( $this-&gt;cls_filename, &quot;.&quot; );</span><br><span class="line">$this-&gt;cls_file_rename_to .= $extension;</span><br></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li><code>strrchr</code> 函数：查找字符串中<strong>最后一次</strong>出现 <code>.</code> 的位置，并返回从该位置到末尾的所有字符。</li>
+<li>注意：它是从 <code>$this-&gt;cls_filename</code>（<strong>原始上传的文件名</strong>）中截取后缀。</li>
+<li>如果你上传的是 <code>shell.php.jpg</code>，它截取出的后缀就是 <code>.jpg</code>。</li>
+<li>拼接到刚才的随机字符串后面，最终变成类似 <code>abcdefgh.jpg</code>。</li>
+</ul>
+<h4 id="3-执行重命名"><a href="#3-执行重命名" class="headerlink" title="3. 执行重命名"></a>3. 执行重命名</h4><p>php</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">if( !rename( $this-&gt;cls_upload_dir . $this-&gt;cls_filename, $this-&gt;cls_upload_dir . $this-&gt;cls_file_rename_to ) )&#123;</span><br><span class="line">    return &quot;RENAME_FAILURE&quot;;</span><br><span class="line">&#125; else &#123;</span><br><span class="line">    return 1;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li><code>rename</code> 函数将原本的 <code>$this-&gt;cls_filename</code>（例如 <code>shell.php.jpg</code>）重命名为新的随机名（例如 <code>abcdefgh.jpg</code>）。</li>
+</ul>
+<p><code>mt_srand</code> 是 PHP 中用于<strong>初始化伪随机数生成器</strong>的函数。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mt_srand ((double) microtime() * 1000000 );</span><br></pre></td></tr></table></figure>
+
+
+
+<p>它的意思是：<strong>使用当前的微秒级时间戳作为随机数的“种子”</strong>。</p>
+<ol>
+<li>**<code>microtime()</code>**：返回当前 Unix 时间戳和微秒数（例如：<code>1700000000.123456</code>）。</li>
+<li>**<code>\* 1000000</code>**：把这个浮点数放大，去掉小数点，变成一个整数。</li>
+<li>**<code>mt_srand(...)</code>**：把这个巨大的整数喂给梅森旋转算法。</li>
+</ol>
+<p>紧接着，代码使用了 <code>mt_rand(0,25)</code> 来生成字母。因为 <code>mt_srand</code> 已经用时间播种了，所以每次刷新页面，生成的 8 位字母（文件名）都不一样。</p>
+<p>20.变体</p>
+<p><img src="/images/upload/71.png" alt="image-20261124005641684"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">$file = empty($_POST[&#x27;save_name&#x27;]) ? $_FILES[&#x27;upload_file&#x27;][&#x27;name&#x27;] : $_POST[&#x27;save_name&#x27;];</span><br><span class="line">if (!is_array($file)) &#123;</span><br><span class="line">    $file = explode(&#x27;.&#x27;, strtolower($file));</span><br><span class="line">&#125;</span><br><span class="line">$ext = end($file);</span><br></pre></td></tr></table></figure>
+
+
+
+<ol>
+<li><strong>用户可以自定义文件名</strong>：<code>$file</code> 的来源是 <code>$_POST[&#39;save_name&#39;]</code>。攻击者在请求体里不仅可以传字符串，还可以传入<strong>数组</strong>（比如 <code>save_name[]=...</code>）。</li>
+<li><strong>巧妙的 Type Juggling（类型混淆）</strong>：<code>if (!is_array($file))</code> 这句判断，如果是普通字符串，就用 <code>explode</code> 拆分成数组。<strong>但如果攻击者直接传一个数组进去，这里就会被跳过！</strong></li>
+<li><strong><code>end()</code> 与 <code>reset()</code> 的无缝衔接</strong>：如果 <code>$file</code> 是数组，<code>end($file)</code> 依然能取到最后一个元素（用来做后缀检查），<code>reset($file)</code> 能取到第一个元素（用来做文件名）。</li>
+</ol>
+<p>解法：</p>
+<h4 id="手法一：利用-Windows-特性（-file-1-空值绕过）"><a href="#手法一：利用-Windows-特性（-file-1-空值绕过）" class="headerlink" title="手法一：利用 Windows 特性（$file[1] 空值绕过）"></a>手法一：利用 Windows 特性（<code>$file[1]</code> 空值绕过）</h4><p>上传目录是在 Windows 环境（你之前的截图显示了 <code>D:\phpstudy_pro</code>）。<br>我们在 Burp 中修改 POST 请求体，构造这样的数组：</p>
+<p>http</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">POST /upload-labs/Pass-12/index.php HTTP/1.1</span><br><span class="line">...</span><br><span class="line"></span><br><span class="line">------WebKitFormBoundary...</span><br><span class="line">Content-Disposition: form-data; name=&quot;save_name[0]&quot;</span><br><span class="line"></span><br><span class="line">shell.php</span><br><span class="line">------WebKitFormBoundary...</span><br><span class="line">Content-Disposition: form-data; name=&quot;save_name[2]&quot;</span><br><span class="line"></span><br><span class="line">jpg</span><br><span class="line">------WebKitFormBoundary...</span><br><span class="line">Content-Disposition: form-data; name=&quot;upload_file&quot;; filename=&quot;1.jpg&quot;</span><br><span class="line">Content-Type: image/jpeg</span><br><span class="line"></span><br><span class="line">&lt;?php @eval($_POST[&#x27;cmd&#x27;]); ?&gt;</span><br><span class="line">------WebKitFormBoundary...--</span><br></pre></td></tr></table></figure>
+
+
+
+<p><strong>代码执行逻辑：</strong></p>
+<ol>
+<li><code>$ext = end($file)</code> 取到最后一个元素，即 <code>jpg</code>。<code>in_array(&#39;jpg&#39;, [&#39;jpg&#39;,&#39;png&#39;,&#39;gif&#39;])</code> 成立，检查通过。</li>
+<li>进入最后一行拼接：<code>$file_name = reset($file) . &#39;.&#39; . $file[count($file) - 1];</code></li>
+<li>此时数组有 2 个元素（键为 0 和 2）。<code>count($file) - 1</code> 等于 <code>1</code>。</li>
+<li>但是数组里<strong>没有键为 1 的元素</strong>！所以 <code>$file[1]</code> 是空的。</li>
+<li>最终拼接出的文件名是：<code>shell.php.</code>。</li>
+<li><strong>Windows 魔法时刻</strong>：在 Windows 系统中，文件名末尾的点和空格会被自动忽略，所以文件最终落地为 **<code>shell.php</code>**。完美执行！</li>
+</ol>
+<h4 id="手法二：利用多重后缀（配合-Apache-解析漏洞）"><a href="#手法二：利用多重后缀（配合-Apache-解析漏洞）" class="headerlink" title="手法二：利用多重后缀（配合 Apache 解析漏洞）"></a>手法二：利用多重后缀（配合 Apache 解析漏洞）</h4><p>如果你按照常规方式，传入键值连续的数组：</p>
+<p>http</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Content-Disposition: form-data; name=&quot;save_name[0]&quot;</span><br><span class="line">shell.php</span><br><span class="line">Content-Disposition: form-data; name=&quot;save_name[1]&quot;</span><br><span class="line">jpg</span><br></pre></td></tr></table></figure>
+
+
+
+<ol>
+<li><code>$ext</code> 依然是 <code>jpg</code>，通过检查。</li>
+<li>拼接时：<code>reset</code> 取到 <code>shell.php</code>，<code>$file[1]</code> 取到 <code>jpg</code>。</li>
+<li>最终保存的文件名是 **<code>shell.php.jpg</code>**。</li>
+<li>如果目标服务器是 Apache 且存在 <code>.php.jpg</code> 的解析漏洞，这个文件就可以被当作 PHP 执行。</li>
+</ol>
+<h2 id="文件包含漏洞"><a href="#文件包含漏洞" class="headerlink" title="文件包含漏洞"></a>文件包含漏洞</h2><p><img src="/images/upload/72.png" alt="image-20261123175816452"></p>
+<p><img src="/images/upload/73.png" alt="image-20261123181507428"></p>
+
+    </div>
+    <footer class="article-footer">
+        <a data-aos="zoom-in" href="/2026/11/20/upload/#comments" class="article-comment-link">
+          <span class="post-comments-count waline-comment-count" data-path="/2026/11/20/upload/" itemprop="commentCount"></span>
+          留言
+        </a>
+        <span data-aos="zoom-in" class="article-visitor-link">
+          <span class="waline-pageview-count" data-path="/2026/11/20/upload/">0</span>
+          <em class="post-meta-item-text">阅读量</em>
+        </span>
+        <a class="article-category-link" href="/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/" title="网络安全" data-aos="zoom-in">网络安全</a>
+
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/upload/" rel="tag" title="upload">upload</a></li></ul>
+
+    </footer>
+  </div>
+    <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+    <div class="article-nav-link-wrap right">
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="XSS" class="lazyload">
+      <a href="/2026/11/19/XSS/" aria-label="后一篇: XSS"  title="后一篇: XSS"></a>
+      <div class="article-nav-caption">后一篇</div>
+      <h3 class="article-nav-title">
+          XSS
+      </h3>
+    </div>
+  </nav>
+
+</article>
+
+  <section id="comments" data-aos="fade-up">
+    <div class="comment-header">
+        
+      <h2 class="comment-title">说些什么吧！</h2>
+      <div class="comment-selector">
+        <div class="comment-selector-wrap">
+            <div class="selector-item" data-selector="waline">
+              <span>waline</span>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="comment-content">
+          <div class="comment waline-comment" data-aos="fade-up"
+            id="waline-comment">
+          </div>
+    </div>
+  </section>
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep rotate"></span>
+      tong-rainbow
+    </div>
+      <div>
+        <span class="icon-brush"></span>
+        10k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        00:44
+      </div>
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">总访问量&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">总访客量&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+        <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0"><span class="toc-number">1.</span> <span class="toc-text">文件上传</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#upload-labs"><span class="toc-number">1.1.</span> <span class="toc-text">upload-labs</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E9%80%90%E8%A1%8C%E8%A7%A3%E6%9E%90"><span class="toc-number">1.1.1.</span> <span class="toc-text">代码逐行解析</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E9%80%90%E8%A1%8C%E8%A7%A3%E6%9E%90-1"><span class="toc-number">1.1.2.</span> <span class="toc-text">代码逐行解析</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E6%8B%BC%E6%8E%A5%E5%90%8E%E7%BC%80%EF%BC%88%E5%85%B3%E9%94%AE%EF%BC%81%EF%BC%89"><span class="toc-number">1.1.2.1.</span> <span class="toc-text">2. 拼接后缀（关键！）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%89%A7%E8%A1%8C%E9%87%8D%E5%91%BD%E5%90%8D"><span class="toc-number">1.1.2.2.</span> <span class="toc-text">3. 执行重命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%8B%E6%B3%95%E4%B8%80%EF%BC%9A%E5%88%A9%E7%94%A8-Windows-%E7%89%B9%E6%80%A7%EF%BC%88-file-1-%E7%A9%BA%E5%80%BC%E7%BB%95%E8%BF%87%EF%BC%89"><span class="toc-number">1.1.2.3.</span> <span class="toc-text">手法一：利用 Windows 特性（$file[1] 空值绕过）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%89%8B%E6%B3%95%E4%BA%8C%EF%BC%9A%E5%88%A9%E7%94%A8%E5%A4%9A%E9%87%8D%E5%90%8E%E7%BC%80%EF%BC%88%E9%85%8D%E5%90%88-Apache-%E8%A7%A3%E6%9E%90%E6%BC%8F%E6%B4%9E%EF%BC%89"><span class="toc-number">1.1.2.4.</span> <span class="toc-text">手法二：利用多重后缀（配合 Apache 解析漏洞）</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E"><span class="toc-number">1.2.</span> <span class="toc-text">文件包含漏洞</span></a></li></ol></li></ol>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="tong-rainbow" class="lazyload">
+  <div class="sidebar-author-name">tong-rainbow</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">8</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">1</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">3</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/message" aria-label="留言板"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">留言板</div>
+      </div>
+</div>
+</div>
+  </div>
+      <div class="sidebar-btn-wrapper">
+        <div class="sidebar-toc-btn current"></div>
+        <div class="sidebar-common-btn"></div>
+      </div>
+</nav>
+
+    </div>
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+      
+      
+      <script data-pjax>
+        window.REIMU_POST = {
+          author: "tong-rainbow",
+          title: "upload",
+          url: "https://tong-rainbow.github.io/2026/11/20/upload/",
+          excerpt: "",
+          description: "",
+          stripContent: "文件上传漏洞简介：在网站的运营过程中，不可避免地要对网站的某些页面或者内容进行更新，这时便需要使用到网站的文件上传的功能。如果不对被上传的文件进行限制或者限制被绕过，该功能便有可能会被利用于上传可执行文件、脚本到服务器上，进而进一步导致服务器沦陷。 upload-labs   这个是前端校验（前端校验相当于没有） document.getElementsByName()[0].value:document.getElementsByName()返回的是一个类数组，即使页面上只有一个符合条件的元素",
+          date: "Fri Nov 20 2026 00:23:16 GMT+0800",
+          updated: "Tue Nov 24 2026 01:13:51 GMT+0800",
+          cover: "/images/banner.webp",
+        };
+      </script>
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+<script src="/js/tabs.js" data-pjax defer></script>
+
+      <script type="module" data-pjax>
+        (async () => {
+          const PhotoSwipeLightbox = (await safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+          const initPswp = (gallery, children) => {
+            if (_$$(`${gallery} ${children}`).length > 0) {
+              new PhotoSwipeLightbox({
+                gallery,
+                children,
+                pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+              }).init();
+            }
+          }
+          const pswp = () => {
+            initPswp('.article-entry', 'a.article-gallery-item');
+            initPswp('.article-gallery', 'a.article-gallery-item');
+          }
+          pswp();
+        })();
+      </script>
+        
+
+<script data-pjax>
+  var loadScript = (src, integrity) => {
+    const script = document.createElement('script');
+    script.src = src;
+    if (integrity) script.integrity = integrity;
+    script.crossOrigin = 'anonymous';
+    return script;
+  };
+
+  var commentConfigKeys = ["waline"];
+  var commentConfig = {
+    waline: {
+      enable: true,
+      load: async () => {
+        const container = document.querySelector('.waline-comment');
+        if (!container) return;
+        container.style.display = 'block';
+
+        let walineInit;
+        const walineCdn = 'https://npm.webcache.cn/@waline/client@2.15.8/dist/waline.mjs';
+        const walineIntegrity = 'sha384-9sbqJjrfGjbkI6/PI4nU/MvBfEmkkPC4YK9I4zBeMIf1CVCZdCMH/KinBEAZII/5';
+
+        const module = await safeImport(walineCdn, walineIntegrity);
+        walineInit = module.init;
+
+        window.walineInstance = walineInit({
+          el: '.waline-comment',
+          serverURL: 'https://49.233.130.182',
+          lang: document.documentElement.lang || 'en',
+          locale: {},
+          emoji: ["https://unpkg.com/@waline/emojis@1.2.0/weibo","https://unpkg.com/@waline/emojis@1.2.0/alus","https://unpkg.com/@waline/emojis@1.2.0/bilibili","https://unpkg.com/@waline/emojis@1.2.0/qq","https://unpkg.com/@waline/emojis@1.2.0/tieba","https://unpkg.com/@waline/emojis@1.2.0/tw-emoji"],
+          meta: ["nick","mail","link"],
+          requiredMeta: ["nick","mail"],
+          wordLimit: JSON.parse('0'),
+          comment: true,
+          pageSize: JSON.parse('10'),
+          dark: 'html[data-theme="dark"]',
+          pageview: JSON.parse('true'),
+        });
+      }
+    },
+  }
+  commentConfig.enable = commentConfigKeys.some(key => commentConfig[key].enable);
+
+  var defaultComment = '';
+  if (commentConfig.enable) {
+    // 1. 首先检查localStorage中是否有保存的评论类型
+    var savedCommentType = localStorage.getItem('commentType');
+    
+    // 2. 如果localStorage中有值且对应的评论系统可用，就使用它
+    if (savedCommentType) {
+      if (commentConfig[savedCommentType]?.enable) {
+        defaultComment = savedCommentType;
+      }
+    }
+    
+    // 3. 如果localStorage无效，检查配置的默认评论系统
+    if (!defaultComment) {
+      var configDefault = 'waline';
+      if (commentConfig[configDefault]?.enable) {
+        defaultComment = configDefault;
+      }
+    }
+    
+    // 4. 如果前两项都无效，按指定顺序找到第一个可用的评论系统
+    if (!defaultComment) {
+      defaultComment = commentConfigKeys.find(sys => commentConfig[sys].enable) || '';
+    }
+  }
+  function loadComments() {
+    if (!commentConfig.enable) return;
+    const loadedComments = {
+      valine: false,
+      waline: false,
+      twikoo: false,
+      gitalk: false,
+      giscus: false,
+      utterances: false,
+      beaudar: false,
+      disqus: false,
+    };
+
+    // 隐藏所有评论容器
+    const hideAllComments = () => {
+      const commentContainers = document.querySelectorAll('.comment');
+      commentContainers.forEach(container => {
+        container.style.display = 'none';
+      });
+    };
+
+    // 按需加载评论系统
+    const loadCommentSystem = (type) => {
+      if (loadedComments[type]) {
+        // 如果已加载，只需显示对应容器
+        document.querySelector(`.${type}-comment`).style.display = 'block';
+        return;
+      }
+
+      // 根据类型加载对应的脚本
+      commentConfig[type]?.load();
+      loadedComments[type] = true;
+    };
+
+    // 评论组件选择器
+    const changeActiveCommentItems = (item) => {
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let i = 0; i < commentItems.length; i++) {
+        commentItems[i].classList.remove('active');
+      }
+      item.classList.add('active');
+
+      // 获取要加载的评论系统类型
+      const commentType = item.getAttribute('data-selector');
+
+      // 隐藏所有评论系统
+      hideAllComments();
+
+      // 加载选中的评论系统
+      loadCommentSystem(commentType);
+    };
+
+    const commentInit = () => {
+      // 评论组件选择器点击事件
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let item of commentItems) {
+        item.addEventListener('click', () => {
+          // 保存选择器状态
+          const commentType = item.getAttribute('data-selector');
+          window.localStorage.setItem('commentType', commentType);
+          // 切换选中状态
+          changeActiveCommentItems(item);
+        });
+      }
+
+      // 检查是否需要加载默认评论系统
+      if (defaultComment) {
+        const defaultSelectorItem = document.querySelector(`[data-selector="${defaultComment}"]`);
+        if (!defaultSelectorItem) return;
+        defaultSelectorItem.style.display = 'block';
+        defaultSelectorItem.classList.add('active');
+        loadCommentSystem(defaultComment);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', commentInit);
+    } else {
+      commentInit();
+    }
+  };
+  loadComments();
+</script>
+
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.6' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+  </body>
+  </html>
