@@ -1,0 +1,827 @@
+  <!DOCTYPE html>
+  <html lang="zh-CN"  data-theme-mode="auto">
+  <head>
+  <meta charset="utf-8">
+  
+  
+  
+  <script>window.REIMU_CONFIG = {};window.REIMU_CONFIG.icon_font = '4552607_ex15nbittbh';window.REIMU_CONFIG.clipboard_tips = {"success":{"zh-CN":"复制成功 (*^▽^*)"},"fail":{"zh-CN":"复制失败 (ﾟ⊿ﾟ)ﾂ"},"copyright":{"enable":false,"count":50,"license_type":"by-nc-sa"}};window.REIMU_CONFIG.clipboard_tips.copyright.content = '本博客所有文章除特别声明外，均采用 BY-NC-SA 许可协议。转载请注明出处！';window.REIMU_CONFIG.code_block = {"expand":true};window.REIMU_CONFIG.base = 'https://tong-rainbow.github.io';window.REIMU_CONFIG.relative = '/';window.REIMU_CONFIG.dark_mode = {"button":true,"mode":"auto"};</script>
+  <title>
+    命令执行 | Rainbow&#39;s Blog
+  </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Mulish:400,400italic,700,700italic|Noto Serif SC:400,400italic,700,700italic&display=swap" media="print" onload="this.media='all'">
+    <link rel="preload" href="//at.alicdn.com/t/c/font_4552607_ex15nbittbh.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    
+<link rel="stylesheet" href="/css/loader.css">
+
+    <meta name="description" content="1.题目：本题考察命令执行漏洞（flag一般存在于根目录下）  获取关键源码：127.0.0.1 | tac index.php  知识点： 1.ping 网络诊断工具在计算机网络中，Ping（全称 Packet Internet Groper，因特网包探索器）是一个用于测试网络连接状况的基础工具。你可以把它想象成网络世界的“声纳”系统。 工作原理：一个简单的“回声测试” Ping 的工作方式像一">
+<meta property="og:type" content="article">
+<meta property="og:title" content="命令执行">
+<meta property="og:url" content="https://tong-rainbow.github.io/2026/11/29/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/index.html">
+<meta property="og:site_name" content="Rainbow&#39;s Blog">
+<meta property="og:description" content="1.题目：本题考察命令执行漏洞（flag一般存在于根目录下）  获取关键源码：127.0.0.1 | tac index.php  知识点： 1.ping 网络诊断工具在计算机网络中，Ping（全称 Packet Internet Groper，因特网包探索器）是一个用于测试网络连接状况的基础工具。你可以把它想象成网络世界的“声纳”系统。 工作原理：一个简单的“回声测试” Ping 的工作方式像一">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129165859910.png">
+<meta property="og:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129165956057.png">
+<meta property="og:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129202733593.png">
+<meta property="og:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129210258196.png">
+<meta property="og:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129214554351.png">
+<meta property="og:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129231857792.png">
+<meta property="article:published_time" content="2026-11-29T08:44:53.000Z">
+<meta property="article:modified_time" content="2026-11-30T09:04:29.148Z">
+<meta property="article:author" content="tong-rainbow">
+<meta property="article:tag" content="命令执行漏洞">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="c:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129165859910.png">
+    <link rel="alternate" href="/atom.xml" title="Rainbow's Blog" type="application/atom+xml">
+    <link rel="shortcut icon" href="/favicon.png">
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css" integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+      
+<link rel="stylesheet" href="https://npm.webcache.cn/@waline/client@2.15.8/dist/waline.css" integrity="sha384-vltfZtesCdl6NYVcFVcjEaIi5RpNvZe9t7fXvq8twVtcoy+Ub9QgnxUYJmwOhYCK" crossorigin="anonymous">
+
+    
+<script src="https://npm.webcache.cn/pace-js@1.2.4/pace.min.js" integrity="sha384-k6YtvFUEIuEFBdrLKJ3YAUbBki333tj1CSUisai5Cswsg9wcLNaPzsTHDswp4Az8" crossorigin="anonymous"></script>
+
+    
+<link rel="stylesheet" href="https://npm.webcache.cn/@reimujs/aos@0.1.3/dist/aos.css" integrity="sha384-GMRP93c6Hkz9JVKGAuRR3nTS7M07RwPgTFenXiosjq2VbVgvdDNcz1g6Mkj8AONa" crossorigin="anonymous">
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+  <body>
+      <div id='loader'>
+    <div class="loading-left-bg loading-bg"></div>
+    <div class="loading-right-bg loading-bg"></div>
+    <div class="spinner-box">
+      <div class="loading-taichi rotate">
+          <svg width="150" height="150" viewBox="0 0 1024 1024" class="icon" version="1.1" xmlns="https://www.w3.org/2000/svg" shape-rendering="geometricPrecision">
+            <path d="M303.5 432A80 80 0 0 1 291.5 592A80 80 0 0 1 303.5 432z" fill="var(--red-1, #ff5252)" />
+            <path d="M512 65A447 447 0 0 1 512 959L512 929A417 417 0 0 0 512 95A417 417 0 0 0 512 929L512 959A447 447 0 0 1 512 65z 
+           M512 95A417 417 0 0 1 929 512A208.5 208.5 0 0 1 720.5 720.5L720.5 592A80 80 0 0 0 720.5 432A80 80 0 0 0 720.5 592L720.5 720.5A208.5 208.5 0 0 1 512 512A208.5 208.5 0 0 0 303.5 303.5A208.5 208.5 0 0 0 95 512A417 417 0 0 1 512 95z" fill="var(--red-1, #ff5252)" />
+          </svg>
+      </div>
+      <div class="loading-word">少女祈祷中...</div>
+    </div>
+  </div>
+  <script>
+    var time = null;
+    var loaderEl = document.getElementById('loader');
+    var startLoading = () => {
+      time = Date.now();
+      loaderEl.classList.remove("loading");
+    }
+    var hideLoader = () => {
+      document.body.style.overflow = 'auto';
+      loader.classList.add('loading');
+    };
+
+    var endLoading = () => {
+      if (!time) {
+        hideLoader();
+      } else {
+        if (Date.now() - time > 500) {
+          time = null;
+          hideLoader();
+        } else {
+          setTimeout(endLoading, 500 - (Date.now() - time));
+          time = null;
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', endLoading);
+    loaderEl.addEventListener('click', endLoading);
+  </script>
+<div id="copy-tooltip"></div>
+<div id="heatmap-tooltip"></div>
+
+
+    <div id="container">
+      <div id="wrap">
+        <div id="header-nav">
+  <nav id="main-nav" aria-label="Primary navigation">
+        <a class="main-nav-link-wrap" href="/">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">首页</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/archives">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">归档</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/about">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">关于</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/friend">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">友链</span>
+        </a>
+        <a class="main-nav-link-wrap" href="/message">
+            <div class="main-nav-icon icon rotate">
+                &#xe62b;
+            </div>
+          <span class="main-nav-link">留言板</span>
+        </a>
+    <a id="main-nav-toggle" class="nav-icon" aria-label="Toggle navigation" role="button"></a>
+  </nav>
+  <nav id="sub-nav" aria-label="Secondary navigation">
+      <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS 订阅" aria-label="RSS 订阅" target="_blank"></a>
+  </nav>
+</div>
+<header id="header" aria-label="Site header">
+        <picture>
+        </picture>
+          <img  fetchpriority="high" src="/images/banner.webp" alt="命令执行">
+  <div id="header-outer">
+    <div id="header-title">
+          <span id="logo">
+            <h1 data-aos="slide-up">命令执行</h1>
+          </span>
+        <h2 id="subtitle-wrap" data-aos="slide-down">
+        </h2>
+    </div>
+  </div>
+</header>
+
+        <div id="content" aria-label="Page content"  class="sidebar-right" >
+          <aside id="sidebar" aria-label="Sidebar">
+  <div class="sidebar-wrapper-container sticky">
+  <div class="sidebar-wrapper">
+    <div class="sidebar-wrap" data-aos="fade-up">
+          <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E8%AF%8A%E6%96%AD%E5%B7%A5%E5%85%B7"><span class="toc-number">1.</span> <span class="toc-text">网络诊断工具</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E5%8F%B7-%E2%80%94%E2%80%94-%E9%A1%BA%E5%BA%8F%E6%89%A7%E8%A1%8C%EF%BC%88%E6%97%A0%E8%AE%BA%E6%88%90%E8%B4%A5%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">; (分号) —— 顺序执行（无论成败）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E4%B8%8E-%E2%80%94%E2%80%94-%E7%9F%AD%E8%B7%AF%E6%89%A7%E8%A1%8C%EF%BC%88%E5%BF%85%E9%A1%BB%E6%88%90%E5%8A%9F%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">&amp;&amp; (逻辑与) —— 短路执行（必须成功）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%88%96-%E2%80%94%E2%80%94-%E7%9F%AD%E8%B7%AF%E6%89%A7%E8%A1%8C%EF%BC%88%E5%BF%85%E9%A1%BB%E5%A4%B1%E8%B4%A5%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">||(逻辑或) —— 短路执行（必须失败）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%A1%E9%81%93%E7%AC%A6-%E2%80%94%E2%80%94-%E6%95%B0%E6%8D%AE%E4%BC%A0%E9%80%92%EF%BC%88%E5%89%8D%E9%9D%A2%E7%9A%84%E8%BE%93%E5%87%BA%E4%BD%9C%E4%B8%BA%E5%90%8E%E9%9D%A2%E7%9A%84%E8%BE%93%E5%85%A5%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">| (管道符) —— 数据传递（前面的输出作为后面的输入）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%95%E4%B8%8E%E5%8F%B7-%E2%80%94%E2%80%94-%E5%90%8E%E5%8F%B0%E6%89%A7%E8%A1%8C"><span class="toc-number">6.</span> <span class="toc-text">&amp; (单与号) —— 后台执行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#n-%E6%8D%A2%E8%A1%8C%E7%AC%A6-%E2%80%94%E2%80%94-%E7%AD%89%E5%90%8C%E4%BA%8E%E5%9B%9E%E8%BD%A6"><span class="toc-number">7.</span> <span class="toc-text">\n (换行符) —— 等同于回车</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%BC%95%E5%8F%B7-%E5%92%8C-%EF%BC%9A%E5%91%BD%E4%BB%A4%E6%9B%BF%E6%8D%A2%E3%80%82"><span class="toc-number">8.</span> <span class="toc-text">**反引号 &#96;&#96;&#96; 和 $()**：命令替换。</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%95%E8%BF%87%E7%A9%BA%E6%A0%BC%E7%9A%84%E5%88%A9%E5%99%A8%EF%BC%88-IFS%EF%BC%89%EF%BC%9A"><span class="toc-number">9.</span> <span class="toc-text">绕过空格的利器（$IFS）：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95"><span class="toc-number">10.</span> <span class="toc-text">基本语法</span></a></li></ol>
+</div>
+</div>
+          <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="tong-rainbow" class="lazyload">
+  <div class="sidebar-author-name">tong-rainbow</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">15</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">1</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">7</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/message" aria-label="留言板"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">留言板</div>
+      </div>
+</div>
+</div>
+          <div class="sidebar-btn-wrapper" style="position:static">
+            <div class="sidebar-toc-btn current"></div>
+            <div class="sidebar-common-btn"></div>
+          </div>
+    </div>
+  </div>
+  <div class="sidebar-widget">
+  </div>
+  </div>
+</aside>
+
+          <section id="main" aria-label="Main content"><article id="post-命令执行" class="h-entry article" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-inner" data-aos="fade-up">
+    <div class="article-meta">
+      <div class="article-date">
+  <span class="article-date-link icon-calendar" data-aos="zoom-in">
+    <time datetime="2026-11-29T08:44:53.000Z" itemprop="datePublished">2026-11-29</time>
+    <time style="display: none;" id="post-update-time">2026-11-30</time>
+  </span>
+</div>
+
+    </div>
+    
+    <div class="hr-line"></div>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+        <p>1.题目：本题考察命令执行漏洞（flag一般存在于根目录下）</p>
+<p><img src="C:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129165859910.png" alt="image-20261129165821511"></p>
+<p>获取关键源码：127.0.0.1 | tac index.php</p>
+<p><img src="C:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129165956057.png" alt="image-20261129165956057"></p>
+<p>知识点：</p>
+<p>1.ping</p>
+<h3 id="网络诊断工具"><a href="#网络诊断工具" class="headerlink" title="网络诊断工具"></a>网络诊断工具</h3><p>在计算机网络中，<strong>Ping</strong>（全称 Packet Internet Groper，因特网包探索器）是一个用于测试网络连接状况的基础工具。你可以把它想象成网络世界的“声纳”系统。</p>
+<p><strong>工作原理：一个简单的“回声测试”</strong></p>
+<p>Ping 的工作方式像一个“回声测试”：</p>
+<ol>
+<li>你的电脑向目标主机（如一个网站或另一台电脑）发送一个小的数据包（ICMP请求回显包）。</li>
+<li>随后，它会等待目标主机返回一个响应包（ICMP回显应答）。</li>
+<li>通过计算发送和接收之间的<strong>时间差</strong>（往返时间），以及<strong>数据包是否成功返回</strong>，Ping 就能告诉你网络是否通、以及连接速度有多快。</li>
+</ol>
+<p><strong>主要用途</strong></p>
+<ul>
+<li><strong>检查连通性</strong>：最直接的用途就是确认你的设备能否成功连接到某个网站或服务器。如果 Ping 得通，说明网络路径基本是畅通的；如果 Ping 不通，则表明网络存在故障。</li>
+<li><strong>测量延迟</strong>：返回的时间值（以毫秒 ms 为单位）反映了网络的响应速度。数值越小，延迟越低，网络交互就越流畅。</li>
+<li><strong>诊断故障</strong>：Ping 可以帮助定位问题是出在本地网络、路由器，还是目标服务器上。如果连网关都 Ping 不通，问题很可能在本地网络；如果能 Ping 通网关但 Ping 不通外网，问题则可能在路由器或运营商线路。</li>
+</ul>
+<ol start="2">
+<li></li>
+</ol>
+<h3 id="分号-——-顺序执行（无论成败）"><a href="#分号-——-顺序执行（无论成败）" class="headerlink" title="; (分号) —— 顺序执行（无论成败）"></a><code>;</code> (分号) —— 顺序执行（无论成败）</h3><ul>
+<li><strong>逻辑</strong>：不管前面的命令执行成功还是失败，后面的命令都会接着执行。</li>
+<li><strong>示例</strong>：<code>cmd1 ; cmd2</code></li>
+<li><strong>CTF 实战</strong>：最常用的拼接符。在你的输入框里写 <code>127.0.0.1 ; ls</code>，系统会先 ping 一下，然后<strong>无论 ping 的结果如何</strong>，都会执行 <code>ls</code>。</li>
+<li><strong>注意</strong>：如果前面的命令是一个死循环或者需要你输入密码（交互式命令），后面的命令就会被卡住，永远不会执行。</li>
+</ul>
+<h3 id="逻辑与-——-短路执行（必须成功）"><a href="#逻辑与-——-短路执行（必须成功）" class="headerlink" title="&amp;&amp; (逻辑与) —— 短路执行（必须成功）"></a><code>&amp;&amp;</code> (逻辑与) —— 短路执行（必须成功）</h3><ul>
+<li><strong>逻辑</strong>：只有前面的命令<strong>执行成功</strong>（退出状态码为 0），才会执行后面的命令。如果前面失败，后面直接跳过。</li>
+<li><strong>示例</strong>：<code>cmd1 &amp;&amp; cmd2</code></li>
+<li><strong>CTF 实战</strong>：非常稳妥的拼接方式。由于 <code>ping 127.0.0.1</code> 在绝大多数环境下都是成功的，所以 <code>127.0.0.1 &amp;&amp; cat /flag</code> 可以完美执行。</li>
+<li><strong>优势</strong>：如果你不确定前一个命令是否正常，用 <code>&amp;&amp;</code> 可以保证后面的命令在正常环境下执行。</li>
+</ul>
+<h3 id="逻辑或-——-短路执行（必须失败）"><a href="#逻辑或-——-短路执行（必须失败）" class="headerlink" title="||(逻辑或) —— 短路执行（必须失败）"></a>||(逻辑或) —— 短路执行（必须失败）</h3><ul>
+<li><strong>逻辑</strong>：只有前面的命令<strong>执行失败</strong>（退出状态码非 0），才会执行后面的命令。如果前面成功，后面就不执行了。</li>
+<li><strong>示例</strong>：<code>cmd1 || cmd2</code></li>
+<li><strong>CTF 实战</strong>：常用于“备用方案”或者盲注。比如你想找一个文件，不知道叫 <code>flag.php</code> 还是 <code>flag.txt</code>，你可以写 <code>cat flag.php || cat flag.txt</code>。</li>
+<li><strong>妙用</strong>：当题目过滤了某些字符导致命令报错时，<code>||</code> 可以让报错信息后面的命令依然执行，比如 <code>cat /flag ||</code> 会报错，你可以写 <code>cat /flag || echo 1</code>。</li>
+</ul>
+<h3 id="管道符-——-数据传递（前面的输出作为后面的输入）"><a href="#管道符-——-数据传递（前面的输出作为后面的输入）" class="headerlink" title="| (管道符) —— 数据传递（前面的输出作为后面的输入）"></a><code>|</code> (管道符) —— 数据传递（前面的输出作为后面的输入）</h3><ul>
+<li><strong>逻辑</strong>：把前一个命令的<strong>标准输出</strong>（结果），作为后一个命令的<strong>标准输入</strong>。</li>
+<li><strong>示例</strong>：<code>cmd1 | cmd2</code></li>
+<li><strong>CTF 实战</strong>：这是非常经典的一个符号。比如 <code>ls | grep flag</code>，意思是在 <code>ls</code> 的结果里面搜索 <code>flag</code> 关键词。</li>
+<li><strong>注意</strong>：在你这道题中，如果输入 <code>127.0.0.1 | ls</code>，网页上可能只显示 <code>ls</code> 的结果，<strong>不会显示 ping 的结果</strong>，因为 ping 的输出被当成数据传给 <code>ls</code> 了，但 <code>ls</code> 不需要输入数据，直接输出了目录列表。</li>
+<li><strong>高阶用法</strong>：<code>cat /flag | base64</code>（把读取的 flag 转成 base64 输出）。</li>
+</ul>
+<h3 id="单与号-——-后台执行"><a href="#单与号-——-后台执行" class="headerlink" title="&amp; (单与号) —— 后台执行"></a><code>&amp;</code> (单与号) —— 后台执行</h3><ul>
+<li><strong>逻辑</strong>：将命令放到<strong>后台</strong>执行。</li>
+<li><strong>示例</strong>：<code>cmd1 &amp; cmd2</code></li>
+<li><strong>CTF 实战</strong>：在 Web 命令执行中比较少见，因为前端通常拿不到后台执行的输出。有时用于执行耗时命令（如 <code>nc</code> 反弹 Shell），防止网页请求超时。</li>
+<li><strong>注意</strong>：在 URL 里传递时，<code>&amp;</code> 会被当成参数分隔符，需要 URL 编码为 <code>%26</code>。</li>
+</ul>
+<h3 id="n-换行符-——-等同于回车"><a href="#n-换行符-——-等同于回车" class="headerlink" title="\n (换行符) —— 等同于回车"></a><code>\n</code> (换行符) —— 等同于回车</h3><ul>
+<li><strong>逻辑</strong>：直接将命令分行，等价于按了回车键。</li>
+<li><strong>CTF 实战</strong>：在网页参数中不能直接换行，需要写 URL 编码 <code>%0a</code>。</li>
+<li><strong>示例</strong>：<code>127.0.0.1%0als</code>。如果题目把 <code>;</code>、<code>|</code>、<code>&amp;</code> 都过滤了，<code>%0a</code> 往往能大显神威。</li>
+</ul>
+<h3 id="反引号-和-：命令替换。"><a href="#反引号-和-：命令替换。" class="headerlink" title="**反引号 &#96;&#96;&#96; 和 $()**：命令替换。"></a>**反引号 &#96;&#96;&#96; 和 <code>$()</code>**：命令替换。</h3><ul>
+<li><strong>逻辑</strong>：先执行括号或反引号里面的命令，然后把结果<strong>替换到原位置</strong>。</li>
+<li><strong>示例</strong>：<code>ping \</code>whoami`.<a target="_blank" rel="noopener" href="https://xxx.com/">xxx.com</a>` （如果 whoami 是 root，就等于 ping <a target="_blank" rel="noopener" href="https://root.xxx.com/">root.xxx.com</a>）。常用于没有空格的情况，或者把命令结果作为参数。</li>
+</ul>
+<h3 id="绕过空格的利器（-IFS）："><a href="#绕过空格的利器（-IFS）：" class="headerlink" title="绕过空格的利器（$IFS）："></a><strong>绕过空格的利器（<code>$IFS</code>）</strong>：</h3><ul>
+<li>Linux 的 Shell 中，<code>$IFS</code> 是内部字段分隔符（默认包含空格）。如果空格被过滤了，用 <code>$&#123;IFS&#125;</code> 代替空格。比如：<code>cat$&#123;IFS&#125;/flag</code>。或者利用重定向 <code>cat&lt;/flag</code>。</li>
+</ul>
+<p>2.用正则过滤flag，i代表不区分大小写，?c&#x3D;system(“”),存在命令执行漏洞，因为flag被过滤，可用通配符*（匹配任意字符），？（匹配单个字符），用tac查看才能看到正确答案。 </p>
+<p><img src="C:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129202733593.png" alt="image-20261129202733593"></p>
+<p>3.过滤flag，system，php且不区分大小写，可以用</p>
+<p>exec()（默认只返回命令结果最后一行。）</p>
+<ul>
+<li><strong>如果要看全部输出（使用数组接收）</strong>：<br><code>?c=exec(&#39;cat fla?.php&#39;, $out); print_r($out);</code> (注意：<code>$out</code> 会包含每一行的内容，<code>print_r</code> 打印出来)</li>
+</ul>
+<p>shell_exec()（返回完整输出，但是需要echo。 常见形式： echo shell_exec(“”)）</p>
+<p>passthru()（直接输出二进制数据或完整输出）</p>
+<p><img src="C:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129210258196.png" alt="image-20261129210258196"></p>
+<p>4.过滤了flag,  system, php,  cat,  sort,  shell,  .（点号）,’（单引号）, （空格）</p>
+<p><img src="C:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129214554351.png" alt="image-20261129214554351"></p>
+<p>解法：</p>
+<p><img src="C:\Users\guowe\AppData\Roaming\Typora\typora-user-images\image-20261129231857792.png" alt="image-20261129231857792"></p>
+<p>注意点：第一种解法&amp;a&#x3D;system(‘cat flag.php’);（要写完整，即末尾的分号要写，只有写完整，eval才会正确执行，否则会报错）</p>
+<p>知识点：</p>
+<p>1.在 PHP 中，**<code>scandir()</code>** 是一个非常常用的内置函数，它的作用是<strong>列出指定路径下的文件和目录</strong></p>
+<h3 id="基本语法"><a href="#基本语法" class="headerlink" title="基本语法"></a>基本语法</h3><p>php</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">scandir(string $directory, int $sorting_order = SCANDIR_SORT_ASCENDING, ?resource $context = null): array|false</span><br></pre></td></tr></table></figure>
+
+
+
+<ul>
+<li><strong>参数</strong>：需要传入一个字符串（目录路径），比如 <code>&quot;.&quot;</code>（当前目录）或 <code>&quot;/&quot;</code>（根目录）。</li>
+<li><strong>返回值</strong>：成功则返回一个<strong>数组</strong>，包含文件名；失败返回 <code>false</code>。</li>
+</ul>
+<p>返回值是数组</p>
+<p>2.Linux 系统命令 <code>sort</code></p>
+<p>在 Linux 中，<code>sort</code> 用于对文本文件的内容进行排序。<br>如果选手想用命令执行函数读取文件，但 <code>cat</code> 被禁用了，有时会想到用 <code>sort</code> 来读取内容：</p>
+<ul>
+<li><code>system(&quot;sort flag.php&quot;);</code> （虽然输出顺序变了，但依然能把内容读出来）。<br>出题人为了逼你换别的命令（比如 <code>tac</code>、<code>nl</code>、<code>more</code>），顺手把 <code>sort</code> 也给禁了。</li>
+</ul>
+<ol start="3">
+<li></li>
+</ol>
+<p><code>localeconv()</code> 会返回一个包含<strong>本地化数字和货币格式信息</strong>的关联数组。</p>
+<p>简单来说，不同的国家&#x2F;地区，表示小数点和千位分隔符的习惯是不一样的。比如：</p>
+<ul>
+<li>美国&#x2F;中国：小数点用点 <code>.</code>，千位分隔符用逗号 <code>,</code>（如 <code>1,234.56</code>）</li>
+<li>德国：小数点用逗号 <code>,</code>，千位分隔符用点 <code>.</code>（如 <code>1.234,56</code>）</li>
+</ul>
+<ol start="4">
+<li></li>
+</ol>
+<ul>
+<li><strong><code>pos()</code><strong>：是 <code>current()</code> 的别名，作用是</strong>返回数组内部的第一个元素</strong>。</li>
+<li>组合起来：<code>pos(localeconv())</code> 就是取出 <code>localeconv()</code> 返回数组的第一个元素，结果就是字符串 **<code>&quot;.&quot;</code>**。</li>
+</ul>
+<p>5.<strong><code>array_reverse(...)</code></strong> 和 <strong><code>next(...)</code></strong></p>
+<ul>
+<li><strong><code>array_reverse()</code><strong>：把刚才获取的目录数组</strong>倒序排列</strong>。原本在最后的文件（通常最后创建的是 <code>flag.php</code>），倒置后会跑到最前面。</li>
+<li><strong><code>next()</code><strong>：把数组内部的指针</strong>向下移动一位</strong>，并返回当前指针指向的值（也就是取数组的<strong>第二个</strong>元素）。</li>
+</ul>
+<p>6.<strong><code>show_source(...)</code></strong></p>
+<ul>
+<li>等同于 <code>highlight_file()</code>，用于<strong>高亮显示文件的源代码</strong>。</li>
+<li>只要前面那一长串成功定位到了 <code>flag.php</code>，这步就会直接输出源码，拿到 flag。</li>
+</ul>
+
+    </div>
+    <footer class="article-footer">
+        <a data-aos="zoom-in" href="/2026/11/29/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/#comments" class="article-comment-link">
+          <span class="post-comments-count waline-comment-count" data-path="/2026/11/29/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/" itemprop="commentCount"></span>
+          留言
+        </a>
+        <span data-aos="zoom-in" class="article-visitor-link">
+          <span class="waline-pageview-count" data-path="/2026/11/29/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/">0</span>
+          <em class="post-meta-item-text">阅读量</em>
+        </span>
+        <a class="article-category-link" href="/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/" title="网络安全" data-aos="zoom-in">网络安全</a>
+
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E/" rel="tag" title="命令执行漏洞">命令执行漏洞</a></li></ul>
+
+    </footer>
+  </div>
+    <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+      <div class="article-nav-link-wrap left">
+            <img data-src="/images/banner.webp" data-sizes="auto" alt="SSRF" class="lazyload">
+        <a href="/2026/11/30/SSRF/" aria-label="前一篇: SSRF" title="前一篇: SSRF"></a>
+        <div class="article-nav-caption">前一篇</div>
+        <h3 class="article-nav-title">
+            SSRF
+        </h3>
+      </div>
+    <div class="article-nav-link-wrap right">
+          <img data-src="/images/banner.webp" data-sizes="auto" alt="文件包含和文件上传漏洞题目" class="lazyload">
+      <a href="/2026/11/27/%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E5%AE%9E%E6%88%98/" aria-label="后一篇: 文件包含和文件上传漏洞题目"  title="后一篇: 文件包含和文件上传漏洞题目"></a>
+      <div class="article-nav-caption">后一篇</div>
+      <h3 class="article-nav-title">
+          文件包含和文件上传漏洞题目
+      </h3>
+    </div>
+  </nav>
+
+</article>
+
+  <section id="comments" data-aos="fade-up">
+    <div class="comment-header">
+        
+      <h2 class="comment-title">说些什么吧！</h2>
+      <div class="comment-selector">
+        <div class="comment-selector-wrap">
+            <div class="selector-item" data-selector="waline">
+              <span>waline</span>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="comment-content">
+          <div class="comment waline-comment" data-aos="fade-up"
+            id="waline-comment">
+          </div>
+    </div>
+  </section>
+
+</section>
+        </div>
+        <footer id="footer" aria-label="Site footer">
+  <div style="width: 100%; overflow: hidden">
+    <div class="footer-line"></div>
+  </div>
+  <div id="footer-info">
+    <div>
+      <span class="icon-copyright"></span>
+        2026
+        <span class="footer-info-sep rotate"></span>
+      tong-rainbow
+    </div>
+      <div>
+        <span class="icon-brush"></span>
+        18.3k
+        &nbsp;|&nbsp;
+        <span class="icon-coffee"></span>
+        01:21
+      </div>
+      <div>
+        <span class="icon-eye"></span>
+        <span id="busuanzi_container_site_pv">总访问量&nbsp;<span id="busuanzi_value_site_pv"></span></span>
+        &nbsp;|&nbsp;
+        <span class="icon-user"></span>
+        <span id="busuanzi_container_site_uv">总访客量&nbsp;<span id="busuanzi_value_site_uv"></span></span>
+      </div>
+  </div>
+</footer>
+
+          <div class="sidebar-top">
+            <div class="sidebar-top-taichi rotate"></div>
+            <div class="arrow-up"></div>
+          </div>
+        <div id="mask" class="hide"></div>
+      </div>
+      <nav id="mobile-nav" aria-label="Mobile navigation">
+  <div class="sidebar-wrap">
+        <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
+<div class="sidebar-toc-wrapper toc-div-class" >
+    <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E8%AF%8A%E6%96%AD%E5%B7%A5%E5%85%B7"><span class="toc-number">1.</span> <span class="toc-text">网络诊断工具</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E5%8F%B7-%E2%80%94%E2%80%94-%E9%A1%BA%E5%BA%8F%E6%89%A7%E8%A1%8C%EF%BC%88%E6%97%A0%E8%AE%BA%E6%88%90%E8%B4%A5%EF%BC%89"><span class="toc-number">2.</span> <span class="toc-text">; (分号) —— 顺序执行（无论成败）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E4%B8%8E-%E2%80%94%E2%80%94-%E7%9F%AD%E8%B7%AF%E6%89%A7%E8%A1%8C%EF%BC%88%E5%BF%85%E9%A1%BB%E6%88%90%E5%8A%9F%EF%BC%89"><span class="toc-number">3.</span> <span class="toc-text">&amp;&amp; (逻辑与) —— 短路执行（必须成功）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%88%96-%E2%80%94%E2%80%94-%E7%9F%AD%E8%B7%AF%E6%89%A7%E8%A1%8C%EF%BC%88%E5%BF%85%E9%A1%BB%E5%A4%B1%E8%B4%A5%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">||(逻辑或) —— 短路执行（必须失败）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AE%A1%E9%81%93%E7%AC%A6-%E2%80%94%E2%80%94-%E6%95%B0%E6%8D%AE%E4%BC%A0%E9%80%92%EF%BC%88%E5%89%8D%E9%9D%A2%E7%9A%84%E8%BE%93%E5%87%BA%E4%BD%9C%E4%B8%BA%E5%90%8E%E9%9D%A2%E7%9A%84%E8%BE%93%E5%85%A5%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">| (管道符) —— 数据传递（前面的输出作为后面的输入）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%95%E4%B8%8E%E5%8F%B7-%E2%80%94%E2%80%94-%E5%90%8E%E5%8F%B0%E6%89%A7%E8%A1%8C"><span class="toc-number">6.</span> <span class="toc-text">&amp; (单与号) —— 后台执行</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#n-%E6%8D%A2%E8%A1%8C%E7%AC%A6-%E2%80%94%E2%80%94-%E7%AD%89%E5%90%8C%E4%BA%8E%E5%9B%9E%E8%BD%A6"><span class="toc-number">7.</span> <span class="toc-text">\n (换行符) —— 等同于回车</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8D%E5%BC%95%E5%8F%B7-%E5%92%8C-%EF%BC%9A%E5%91%BD%E4%BB%A4%E6%9B%BF%E6%8D%A2%E3%80%82"><span class="toc-number">8.</span> <span class="toc-text">**反引号 &#96;&#96;&#96; 和 $()**：命令替换。</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%BB%95%E8%BF%87%E7%A9%BA%E6%A0%BC%E7%9A%84%E5%88%A9%E5%99%A8%EF%BC%88-IFS%EF%BC%89%EF%BC%9A"><span class="toc-number">9.</span> <span class="toc-text">绕过空格的利器（$IFS）：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95"><span class="toc-number">10.</span> <span class="toc-text">基本语法</span></a></li></ol>
+</div>
+</div>
+        <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
+  <img data-src="/avatar/avatar.png" data-sizes="auto" alt="tong-rainbow" class="lazyload">
+  <div class="sidebar-author-name">tong-rainbow</div>
+  <div class="sidebar-description"></div>
+</div>
+<div class="sidebar-state">
+  <div class="sidebar-state-article">
+    <div>文章</div>
+    <div class="sidebar-state-number">15</div>
+  </div>
+  <div class="sidebar-state-category">
+    <div>分类</div>
+    <div class="sidebar-state-number">1</div>
+  </div>
+  <div class="sidebar-state-tag">
+    <div>标签</div>
+    <div class="sidebar-state-number">7</div>
+  </div>
+</div>
+<div class="sidebar-social" >
+</div>
+<div class="sidebar-menu">
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/" aria-label="首页"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">首页</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/archives" aria-label="归档"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">归档</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/about" aria-label="关于"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">关于</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/friend" aria-label="友链"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">友链</div>
+      </div>
+      <div class="sidebar-menu-link-wrap">
+        <a class="sidebar-menu-link-dummy" href="/message" aria-label="留言板"></a>
+          <div class="sidebar-menu-icon icon rotate">
+              &#xe62b;
+          </div>
+        <div class="sidebar-menu-link">留言板</div>
+      </div>
+</div>
+</div>
+  </div>
+      <div class="sidebar-btn-wrapper">
+        <div class="sidebar-toc-btn current"></div>
+        <div class="sidebar-common-btn"></div>
+      </div>
+</nav>
+
+    </div>
+    
+<script src="https://npm.webcache.cn/lazysizes@5.3.2/lazysizes.min.js" integrity="sha384-3gT&#x2F;vsepWkfz&#x2F;ff7PpWNUeMzeWoH3cDhm&#x2F;A8jM7ouoAK0&#x2F;fP&#x2F;9bcHHR5kHq2nf+e" crossorigin="anonymous"></script>
+
+
+<script src="https://npm.webcache.cn/clipboard@2.0.11/dist/clipboard.min.js" integrity="sha384-J08i8An&#x2F;QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+  
+<script src="/js/aos.js"></script>
+
+  <script>
+    var aosInit = () => {
+      AOS.init({
+        duration: 1000,
+        easing: "ease",
+        once: true,
+        offset: 50,
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', aosInit);
+    } else {
+      aosInit();
+    }
+  </script>
+
+
+<script src="/js/pjax_script.js" data-pjax></script>
+
+
+
+
+  <script>
+    var setupFirework = () => {
+      if (!false || !window.matchMedia('(max-width: 768px)').matches) {
+        window.firework && window.firework(JSON.parse('{"excludeElements":["a","button"],"particles":[{"shape":"circle","move":["emit"],"easing":"easeOutExpo","colors":["var(--red-1)","var(--red-2)","var(--red-3)","var(--red-4)"],"number":20,"duration":[1200,1800],"shapeOptions":{"radius":[16,32],"alpha":[0.3,0.5]}},{"shape":"circle","move":["diffuse"],"easing":"easeOutExpo","colors":["var(--red-0)"],"number":1,"duration":[1200,1800],"shapeOptions":{"radius":20,"alpha":[0.2,0.5],"lineWidth":6}}]}'));
+      }
+    }
+  </script>
+  
+<script src="https://npm.webcache.cn/mouse-firework@0.2.0/dist/index.umd.js" integrity="sha384-qi9WggRt19tv8Vc7pCHW3ulMNLwrn515zaLEWZjl1px07vz8+pUoWX8n1rgq282T" crossorigin="anonymous" onload="setupFirework()" defer></script>
+
+
+
+
+
+
+<div id="lazy-script">
+  <div>
+      
+      
+      <script data-pjax>
+        window.REIMU_POST = {
+          author: "tong-rainbow",
+          title: "命令执行",
+          url: "https://tong-rainbow.github.io/2026/11/29/%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C/",
+          excerpt: "",
+          description: "",
+          stripContent: "1.题目：本题考察命令执行漏洞（flag一般存在于根目录下）  获取关键源码：127.0.0.1 | tac index.php  知识点： 1.ping 网络诊断工具在计算机网络中，Ping（全称 Packet Internet Groper，因特网包探索器）是一个用于测试网络连接状况的基础工具。你可以把它想象成网络世界的“声纳”系统。 工作原理：一个简单的“回声测试” Ping 的工作方式像一个“回声测试”：  你的电脑向目标主机（如一个网站或另一台电脑）发送一个小的数据包（ICMP请求回显",
+          date: "Sun Nov 29 2026 16:44:53 GMT+0800",
+          updated: "Mon Nov 30 2026 17:04:29 GMT+0800",
+          cover: "/images/banner.webp",
+        };
+      </script>
+        
+<script src="/js/insert_highlight.js" data-pjax></script>
+
+      
+<script src="/js/tabs.js" data-pjax defer></script>
+
+      <script type="module" data-pjax>
+        (async () => {
+          const PhotoSwipeLightbox = (await safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js", "sha384-DiL6M/gG+wmTxmCRZyD1zee6lIhawn5TGvED0FOh7fXcN9B0aZ9dexSF/N6lrZi/")).default;
+          const initPswp = (gallery, children) => {
+            if (_$$(`${gallery} ${children}`).length > 0) {
+              new PhotoSwipeLightbox({
+                gallery,
+                children,
+                pswpModule: () => safeImport("https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.esm.min.js", "sha384-WkkO3GCmgkC3VQWpaV8DqhKJqpzpF9JoByxDmnV8+oTJ7m3DfYEWX1fu1scuS4+s")
+              }).init();
+            }
+          }
+          const pswp = () => {
+            initPswp('.article-entry', 'a.article-gallery-item');
+            initPswp('.article-gallery', 'a.article-gallery-item');
+          }
+          pswp();
+        })();
+      </script>
+        
+
+<script data-pjax>
+  var loadScript = (src, integrity) => {
+    const script = document.createElement('script');
+    script.src = src;
+    if (integrity) script.integrity = integrity;
+    script.crossOrigin = 'anonymous';
+    return script;
+  };
+
+  var commentConfigKeys = ["waline"];
+  var commentConfig = {
+    waline: {
+      enable: true,
+      load: async () => {
+        const container = document.querySelector('.waline-comment');
+        if (!container) return;
+        container.style.display = 'block';
+
+        let walineInit;
+        const walineCdn = 'https://npm.webcache.cn/@waline/client@2.15.8/dist/waline.mjs';
+        const walineIntegrity = 'sha384-9sbqJjrfGjbkI6/PI4nU/MvBfEmkkPC4YK9I4zBeMIf1CVCZdCMH/KinBEAZII/5';
+
+        const module = await safeImport(walineCdn, walineIntegrity);
+        walineInit = module.init;
+
+        window.walineInstance = walineInit({
+          el: '.waline-comment',
+          serverURL: 'https://49.233.130.182',
+          lang: document.documentElement.lang || 'en',
+          locale: {},
+          emoji: ["https://unpkg.com/@waline/emojis@1.2.0/weibo","https://unpkg.com/@waline/emojis@1.2.0/alus","https://unpkg.com/@waline/emojis@1.2.0/bilibili","https://unpkg.com/@waline/emojis@1.2.0/qq","https://unpkg.com/@waline/emojis@1.2.0/tieba","https://unpkg.com/@waline/emojis@1.2.0/tw-emoji"],
+          meta: ["nick","mail","link"],
+          requiredMeta: ["nick","mail"],
+          wordLimit: JSON.parse('0'),
+          comment: true,
+          pageSize: JSON.parse('10'),
+          dark: 'html[data-theme="dark"]',
+          pageview: JSON.parse('true'),
+        });
+      }
+    },
+  }
+  commentConfig.enable = commentConfigKeys.some(key => commentConfig[key].enable);
+
+  var defaultComment = '';
+  if (commentConfig.enable) {
+    // 1. 首先检查localStorage中是否有保存的评论类型
+    var savedCommentType = localStorage.getItem('commentType');
+    
+    // 2. 如果localStorage中有值且对应的评论系统可用，就使用它
+    if (savedCommentType) {
+      if (commentConfig[savedCommentType]?.enable) {
+        defaultComment = savedCommentType;
+      }
+    }
+    
+    // 3. 如果localStorage无效，检查配置的默认评论系统
+    if (!defaultComment) {
+      var configDefault = 'waline';
+      if (commentConfig[configDefault]?.enable) {
+        defaultComment = configDefault;
+      }
+    }
+    
+    // 4. 如果前两项都无效，按指定顺序找到第一个可用的评论系统
+    if (!defaultComment) {
+      defaultComment = commentConfigKeys.find(sys => commentConfig[sys].enable) || '';
+    }
+  }
+  function loadComments() {
+    if (!commentConfig.enable) return;
+    const loadedComments = {
+      valine: false,
+      waline: false,
+      twikoo: false,
+      gitalk: false,
+      giscus: false,
+      utterances: false,
+      beaudar: false,
+      disqus: false,
+    };
+
+    // 隐藏所有评论容器
+    const hideAllComments = () => {
+      const commentContainers = document.querySelectorAll('.comment');
+      commentContainers.forEach(container => {
+        container.style.display = 'none';
+      });
+    };
+
+    // 按需加载评论系统
+    const loadCommentSystem = (type) => {
+      if (loadedComments[type]) {
+        // 如果已加载，只需显示对应容器
+        document.querySelector(`.${type}-comment`).style.display = 'block';
+        return;
+      }
+
+      // 根据类型加载对应的脚本
+      commentConfig[type]?.load();
+      loadedComments[type] = true;
+    };
+
+    // 评论组件选择器
+    const changeActiveCommentItems = (item) => {
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let i = 0; i < commentItems.length; i++) {
+        commentItems[i].classList.remove('active');
+      }
+      item.classList.add('active');
+
+      // 获取要加载的评论系统类型
+      const commentType = item.getAttribute('data-selector');
+
+      // 隐藏所有评论系统
+      hideAllComments();
+
+      // 加载选中的评论系统
+      loadCommentSystem(commentType);
+    };
+
+    const commentInit = () => {
+      // 评论组件选择器点击事件
+      const commentItems = document.querySelectorAll('.selector-item');
+      for (let item of commentItems) {
+        item.addEventListener('click', () => {
+          // 保存选择器状态
+          const commentType = item.getAttribute('data-selector');
+          window.localStorage.setItem('commentType', commentType);
+          // 切换选中状态
+          changeActiveCommentItems(item);
+        });
+      }
+
+      // 检查是否需要加载默认评论系统
+      if (defaultComment) {
+        const defaultSelectorItem = document.querySelector(`[data-selector="${defaultComment}"]`);
+        if (!defaultSelectorItem) return;
+        defaultSelectorItem.style.display = 'block';
+        defaultSelectorItem.classList.add('active');
+        loadCommentSystem(defaultComment);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', commentInit);
+    } else {
+      commentInit();
+    }
+  };
+  loadComments();
+</script>
+
+  </div>
+</div>
+
+
+  <script>
+    console.log(String.raw`%c 
+ ______     ______     __     __    __     __  __    
+/\  == \   /\  ___\   /\ \   /\ "-./  \   /\ \/\ \   
+\ \  __<   \ \  __\   \ \ \  \ \ \-./\ \  \ \ \_\ \  
+ \ \_\ \_\  \ \_____\  \ \_\  \ \_\ \ \_\  \ \_____\ 
+  \/_/ /_/   \/_____/   \/_/   \/_/  \/_/   \/_____/ 
+                                                  
+`,'color: #ff5252;')
+    console.log('%c Theme.Reimu v' + '1.12.6' + ' %c https://github.com/D-Sketon/hexo-theme-reimu ', 'color: white; background: #ff5252; padding:5px 0;', 'padding:4px;border:1px solid #ff5252;')
+  </script>
+  
+
+
+  
+<script src="https://npm.webcache.cn/busuanzi@2.3.0/bsz.pure.mini.js" integrity="sha384-0M75wtSkhjIInv4coYlaJU83+OypaRCIq2SukQVQX04eGTCBXJDuWAbJet56id+S" crossorigin="anonymous" async></script>
+
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+      for (let registration of registrations) {
+        registration.unregister();
+      }
+    });
+  }
+</script>
+
+
+
+
+  </body>
+  </html>
